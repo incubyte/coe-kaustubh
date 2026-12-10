@@ -81,16 +81,3 @@ the XP article. I reviewed the drafts against the source material rather than
 pasting output as-is. All code for Days 2–8 will be written by hand with no AI
 completion, per the Day 1 rule.
 
-## Open questions
-
-- <Add any questions for your buddy or reviewer here.>
-
-## Reference links
-- [Values in Action (Incubyte Playbook)]() · [Independent Pod (Incubyte Playbook)]()
-- [Advice for Giving Feedback (Industrial Logic)]() · [Rules for Receiving Feedback (Industrial Logic)]()
-- [Extreme Programming — Martin Fowler](https://martinfowler.com/bliki/ExtremeProgramming.html)
-- [Is High Quality Software Worth the Cost — Martin Fowler]() · [DORA Metrics Guide]()
-- [Incubyte AI-Plugins]()
-
-## Changes after review
-- _(none yet)_
