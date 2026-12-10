@@ -67,8 +67,3 @@ behind XP: investing in quality makes delivery faster and cheaper over time.
   primarily influenced by XP.
 - He recommends Kent Beck's "white book" as the definitive description, and James
   Shore's _The Art of Agile Development_ for learning XP today.
-
-## One value and one practice I want in my own work
-
-- **Value:** _Feedback_ — fill in why on the CoE call.
-- **Practice:** _Test-driven development_ — fill in why on the CoE call.
