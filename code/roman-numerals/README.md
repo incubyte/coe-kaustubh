@@ -18,7 +18,11 @@ gem install rspec
 cd code/roman-numerals
 bundle exec rspec     # or just: rspec
 ```
-Watch RED -> GREEN as you go.
+
+## Run in irb or console
+```bash
+ruby -r ./roman_numerals -e "puts RomanNumerals.convert(999)"
+```
 
 ## Files
 - `roman_numerals.rb` — production code (written by hand, test-first)
