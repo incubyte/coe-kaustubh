@@ -1,6 +1,6 @@
 # roman_numerals.rb
 class RomanNumerals
   def self.convert(number)
-    "I"
+    "I" * number
   end
 end
