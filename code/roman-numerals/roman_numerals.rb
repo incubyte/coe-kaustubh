@@ -7,6 +7,8 @@ class RomanNumerals
   ].freeze
 
   def self.convert(number)
+    raise ArgumentError, "out of range (1..3999)" unless number.between?(1, 3999)
+
     remaining = number
     result = ""
     PAIRS.each do |value, symbol|
