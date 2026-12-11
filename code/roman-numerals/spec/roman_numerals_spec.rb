@@ -4,4 +4,8 @@ RSpec.describe RomanNumerals do
   it "converts 1 to I" do
     expect(RomanNumerals.convert(1)).to eq("I")
   end
+
+  it "converts 3 to III" do
+    expect(RomanNumerals.convert(3)).to eq("III")
+  end
 end
