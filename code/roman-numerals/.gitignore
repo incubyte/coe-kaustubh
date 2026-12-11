@@ -1,0 +1,6 @@
+# Bundler
+/.bundle/
+/vendor/bundle/
+
+# RSpec
+/.rspec_status
