@@ -1,5 +1,6 @@
 # roman_numerals.rb
 class RomanNumerals
+  VALID_RANGE = 1..3999
   PAIRS = [
     [1000, "M"], [900, "CM"], [500, "D"], [400, "CD"],
     [100, "C"],  [90, "XC"],  [50, "L"],  [40, "XL"],
@@ -7,16 +8,12 @@ class RomanNumerals
   ].freeze
 
   def self.convert(number)
-    raise ArgumentError, "out of range (1..3999)" unless number.between?(1, 3999)
+    raise ArgumentError, "out of range (#{VALID_RANGE})" unless number.is_a?(Integer) && VALID_RANGE.cover?(number)
 
     remaining = number
-    result = ""
-    PAIRS.each do |value, symbol|
-      while remaining >= value
-        result << symbol
-        remaining -= value
-      end
+    PAIRS.each_with_object(String.new) do |(value, symbol), result|
+      count, remaining = remaining.divmod(value) # 1994.divmod(1000) returns [1, 994]
+      result << symbol * count
     end
-    result
   end
 end
