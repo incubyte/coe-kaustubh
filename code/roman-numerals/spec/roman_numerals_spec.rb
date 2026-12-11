@@ -1,3 +1,7 @@
-# Roman Numerals kata — RSpec examples.
-# Write your tests here BY HAND, one failing example at a time (RED),
-# choosing each next case with ZOMBIES. No AI completion.
+require_relative "../roman_numerals"
+
+RSpec.describe RomanNumerals do
+  it "converts 1 to I" do
+    expect(RomanNumerals.convert(1)).to eq("I")
+  end
+end
