@@ -1,0 +1,21 @@
+# Bundler (any folder)
+.bundle/
+vendor/bundle/
+
+# RSpec / coverage
+.rspec_status
+coverage/
+
+# Ruby / gem build artifacts
+*.gem
+.byebug_history
+.yardoc/
+doc/
+tmp/
+log/
+
+# Ruby LSP cache
+.ruby-lsp/
+
+# macOS
+.DS_Store
