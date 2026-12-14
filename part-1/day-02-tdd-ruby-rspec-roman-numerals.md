@@ -88,4 +88,3 @@ red-green-refactor rhythm, RSpec syntax)
 - [Roman Numerals Kata — Coding Dojo]()
 
 ## Changes after review
-
