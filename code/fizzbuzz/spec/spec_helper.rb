@@ -1,3 +1,3 @@
-RSpec.configure do |config|
-  config.disable_monkey_patching!
-end
+# frozen_string_literal: true
+
+RSpec.configure(&:disable_monkey_patching!)
