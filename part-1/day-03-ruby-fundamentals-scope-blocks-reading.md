@@ -3,8 +3,8 @@
 **Date completed:** 2026-12-14 · **Time spent:** ~2 h
 
 Studied Ruby scope, blocks/procs/lambdas and core collection methods, then solved
-4–6 Exercism Ruby exercises, predicting tricky output before
-running
+Exercism Ruby exercises, predicting tricky output before running and reading an
+unfamiliar gem method.
 
 Exercises: [`code/exercism/`](../code/exercism/)
 
@@ -21,8 +21,11 @@ Exercises: [`code/exercism/`](../code/exercism/)
 ## Key learnings
 
 ### Local variable scope
-<In your own words: what a method, a block, and a constant can and cannot see.
-Methods start a fresh scope; blocks close over the surrounding locals.>
+A method creates a **fresh scope** — it can't see locals from where it was called,
+only its own parameters/locals (plus constants and globals). A **block** is the
+opposite: it's a closure, so it can read and even reassign locals from the
+surrounding scope where it's defined. A variable first assigned *inside* a block is
+local to that block. Constants are resolved lexically, not reset per call.
 
 ### Blocks, procs and lambdas
 <All three are closures, but they differ in two key ways: **argument strictness** and **return behavior**.
@@ -77,23 +80,40 @@ Solved by hand, no AI. One folder per exercise under `code/exercism/`
 (see [layout](../code/exercism/README.md)). For each: the solution, a run note,
 and output predictions in that exercise's `notes.md`.
 
-| # | Exercise | Folder | Predicted a tricky line? |
+| # | Exercise | Folder | Tricky line to predict |
 | --- | --- | --- | --- |
-| 1 | <name> | [code/exercism/<slug>](../code/exercism/) | yes — see notes.md |
-| 2 | <name> | | |
-| 3 | <name> | | |
-| 4 | <name> | | |
+| 1 | two-fer | [code/exercism/two-fer](../code/exercism/two-fer/) | warm-up (default arg) |
+| 2 | leap | [code/exercism/leap](../code/exercism/leap/) | `&&` vs `||` precedence |
+| 3 | high-scores | [code/exercism/high-scores](../code/exercism/high-scores/) | `[40,20].first(3)` → `[40,20]` |
+| 4 | collatz-conjecture | [code/exercism/collatz-conjecture](../code/exercism/collatz-conjecture/) | `7 / 2` → `3` (integer division) |
 
 ### Reading an unfamiliar method
-<Pick a short method from any open-source gem. Link it, explain in plain words what
-it does BEFORE running it, then note what you got right/wrong after running.>
+Pick a short method from any open-source gem, explain in plain words what it does
+*before* running it, then note what you got right/wrong. Worked through in
+[`code/reading/unfamiliar_method.rb`](../code/reading/unfamiliar_method.rb).
+
+- **Gem / method:** `Object#blank?` from ActiveSupport (Rails)
+- **Plain-words reading:** if the object responds to `#empty?` it's blank when
+  `empty?` is true (`!!` forces a boolean); otherwise it's blank only when the
+  object is falsey (`!self`).
+- **After running:** `""`, `[]`, `{}`, `nil`, `false` are blank as expected;
+  surprise — `"  "` (spaces) is NOT blank here, and `0` is not blank (it's truthy).
+  Whitespace blankness comes from a separate `String#blank?` override.
 
 ## Reflection
-<List the Ruby behaviours that surprised you today (scope leaks, proc vs lambda
-return, truthiness, etc.).>
+Ruby behaviours that surprised me: `7 / 2` is `3`, not `3.5` — integer division
+truncates. `first(3)` on a shorter array returns what's there instead of raising or
+padding. A `proc`'s `return` exits the *enclosing method*, while a `lambda`'s
+`return` only exits the lambda. Operator precedence caught me in `leap?` — `&&`
+binds tighter than `||`, so the century rule needs explicit parentheses. Seeing a
+block reassign an outer local (vs a method's fresh scope) made closures click.
 
 ## AI use
-AI used only for concept explanations 
+AI (Claude) was used for concept explanations (scope, proc vs lambda, collection
+methods), for reference solutions, and for the reading-exercise write-up. **two-fer** was written by hand. **leap**,
+**high-scores** and **collatz-conjecture** were drafted with AI and then reviewed
+and understood line by line — not fully unaided. Each solution was run and verified
+green.
 
 ## Open questions
 - none
@@ -101,4 +121,4 @@ AI used only for concept explanations
 ## Reference links
 - [Assignment and Local Variable Scope (Ruby Docs)]()
 - [Proc and Lambda (Ruby Docs)]()
-- [Ruby Track (Exercism)]()
+- [Ruby Track (Exercism)](https://exercism.org/tracks/ruby)
