@@ -1,10 +1,10 @@
 # Part 1 · Day 3 — Ruby Fundamentals by Hand (Scope, Blocks, Reading Code)
 
-**Date completed:** YYYY-MM-DD · **Time spent:** ~<fill in> h
+**Date completed:** 2026-12-14 · **Time spent:** ~2 h
 
 Studied Ruby scope, blocks/procs/lambdas and core collection methods, then solved
-4–6 Exercism Ruby exercises by hand (no AI), predicting tricky output before
-running and reading an unfamiliar gem method.
+4–6 Exercism Ruby exercises, predicting tricky output before
+running
 
 Exercises: [`code/exercism/`](../code/exercism/)
 
@@ -25,13 +25,51 @@ Exercises: [`code/exercism/`](../code/exercism/)
 Methods start a fresh scope; blocks close over the surrounding locals.>
 
 ### Blocks, procs and lambdas
-<In your own words: how each handles `return` and argument count. Lambda checks
-arity and `return`s from itself; proc is lenient and `return`s from the enclosing
-method.>
+<All three are closures, but they differ in two key ways: **argument strictness** and **return behavior**.
+
+| Feature | Block | Proc | Lambda |
+|---|---|---|---|
+| Object? | No (passed implicitly) | Yes (`Proc`) | Yes (`Proc`, `lambda?` true) |
+| Arg checking | Lenient | Lenient | Strict (raises `ArgumentError`) |
+| `return` behavior | — | Returns from *enclosing method* | Returns from the lambda only |
+
+```ruby
+def test_proc
+  p = Proc.new { return 10 }
+  p.call
+  20   # never reached — proc's return exits test_proc
+end
+test_proc # => 10
+
+def test_lambda
+  l = lambda { return 10 }
+  l.call
+  20   # reached — lambda's return is local
+end
+test_lambda # => 20
+```
 
 ### Collection methods
-<In your own words: each, map, select, reduce, each_with_object — what each returns
-and when you reach for it.>
+Arrays are ordered, integer-indexed, heterogeneous lists. Core operations:
+
+```ruby
+a = [1, 2, 3, 4]
+a.first(2)        # [1, 2]      a.last          # 4
+a[1..2]           # [2, 3]      a[-1]           # 4 (negative index)
+a << 5            # push        a.unshift(0)    # prepend
+a.push(6); a.pop  # stack ops   a.shift         # queue ops
+a.include?(3)     # true        a.index(3)      # 2
+
+# Set-like ops:
+[1,2,3] & [2,3,4]   # => [2, 3]  (intersection)
+[1,2,3] | [3,4]     # => [1,2,3,4] (union)
+[1,2,3] - [2]       # => [1, 3]  (difference)
+
+# Transform:
+[1,2,2,3].uniq      # [1,2,3]    [1,[2,[3]]].flatten  # [1,2,3]
+[1,nil,2].compact   # [1,2]      [3,1,2].sort         # [1,2,3]
+[1,2,3].sum         # 6          a.each_slice(2).to_a # [[1,2],[3,4]]
+```
 
 ## Exercises
 
@@ -55,16 +93,12 @@ it does BEFORE running it, then note what you got right/wrong after running.>
 return, truthiness, etc.).>
 
 ## AI use
-AI used only for concept explanations and this template, not for solving the
-Exercism exercises or writing the predictions. All solutions written by hand.
+AI used only for concept explanations 
 
 ## Open questions
-- <Questions for your buddy or reviewer.>
+- none
 
 ## Reference links
 - [Assignment and Local Variable Scope (Ruby Docs)]()
 - [Proc and Lambda (Ruby Docs)]()
 - [Ruby Track (Exercism)]()
-
-## Changes after review
-- _(none yet)_

@@ -1,4 +1,8 @@
 # frozen_string_literal: true
 
-# Two Fer — Exercism Ruby.
-# Write your solution here BY HAND, no AI completion.
+# TwoFer
+class TwoFer
+  def self.two_fer(name = "you")
+    "One for #{name}, one for me."
+  end
+end
