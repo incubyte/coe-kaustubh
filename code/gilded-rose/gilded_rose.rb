@@ -4,6 +4,7 @@ class GildedRose
   AGED_BRIE = 'Aged Brie'
   SULFURAS = 'Sulfuras, Hand of Ragnaros'
   BACKSTAGE_PASS = 'Backstage passes to a TAFKAL80ETC concert'
+  CONJURED = 'Conjured Mana Cake'
   MIN_QUALITY = 0
   MAX_QUALITY = 50
 
@@ -23,6 +24,7 @@ class GildedRose
     case item.name
     when AGED_BRIE      then update_aged_brie(item)
     when BACKSTAGE_PASS then update_backstage_pass(item)
+    when CONJURED       then update_conjured(item)
     else                     update_normal(item)
     end
   end
@@ -31,6 +33,12 @@ class GildedRose
     item.sell_in -= 1
     decrease_quality(item)
     decrease_quality(item) if item.sell_in.negative?
+  end
+
+  def update_conjured(item)
+    item.sell_in -= 1
+    2.times { decrease_quality(item) }
+    2.times { decrease_quality(item) } if item.sell_in.negative?
   end
 
   def update_aged_brie(item)
