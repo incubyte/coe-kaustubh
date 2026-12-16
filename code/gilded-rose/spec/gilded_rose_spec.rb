@@ -79,4 +79,21 @@ RSpec.describe GildedRose do
       expect(i.quality).to eq(50)
     end
   end
+  describe 'Conjured items' do
+    it 'degrades quality twice as fast as a normal item' do
+      i = after_one_day(Item.new('Conjured Mana Cake', 10, 20))
+      expect([i.sell_in, i.quality]).to eq([9, 18])
+    end
+
+    it 'degrades four times as fast once sell_in is negative' do
+      i = after_one_day(Item.new('Conjured Mana Cake', 0, 20))
+      expect([i.sell_in, i.quality]).to eq([-1, 16])
+    end
+
+    it 'never drops quality below 0' do
+      i = after_one_day(Item.new('Conjured Mana Cake', 5, 1))
+      expect(i.quality).to eq(0)
+    end
+  end
+
 end
