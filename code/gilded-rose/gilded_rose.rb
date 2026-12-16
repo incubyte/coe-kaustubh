@@ -4,6 +4,8 @@ class GildedRose
   AGED_BRIE = 'Aged Brie'
   SULFURAS = 'Sulfuras, Hand of Ragnaros'
   BACKSTAGE_PASS = 'Backstage passes to a TAFKAL80ETC concert'
+  MIN_QUALITY = 0
+  MAX_QUALITY = 50
 
   def initialize(items)
     @items = items
@@ -15,32 +17,42 @@ class GildedRose
 
   private
 
-  # Extracted from the loop body; logic still identical to the legacy version.
   def update_item(item)
-    if item.name != AGED_BRIE && item.name != BACKSTAGE_PASS
-      item.quality -= 1 if item.quality > 0 && item.name != SULFURAS
-    else
-      if item.quality < 50
-        item.quality += 1
-        if item.name == BACKSTAGE_PASS
-          item.quality += 1 if item.sell_in < 11 && item.quality < 50
-          item.quality += 1 if item.sell_in < 6 && item.quality < 50
-        end
-      end
+    return if item.name == SULFURAS # legendary: never sold, never degrades
+
+    case item.name
+    when AGED_BRIE      then update_aged_brie(item)
+    when BACKSTAGE_PASS then update_backstage_pass(item)
+    else                     update_normal(item)
     end
+  end
 
-    item.sell_in -= 1 if item.name != SULFURAS
+  def update_normal(item)
+    item.sell_in -= 1
+    decrease_quality(item)
+    decrease_quality(item) if item.sell_in.negative?
+  end
 
-    return unless item.sell_in < 0
+  def update_aged_brie(item)
+    item.sell_in -= 1
+    increase_quality(item)
+    increase_quality(item) if item.sell_in.negative?
+  end
 
-    if item.name != AGED_BRIE
-      if item.name != BACKSTAGE_PASS
-        item.quality -= 1 if item.quality > 0 && item.name != SULFURAS
-      else
-        item.quality = 0
-      end
-    elsif item.quality < 50
-      item.quality += 1
-    end
+  def update_backstage_pass(item)
+    item.sell_in -= 1
+    return item.quality = MIN_QUALITY if item.sell_in.negative? # concert passed
+
+    increase_quality(item)
+    increase_quality(item) if item.sell_in < 10
+    increase_quality(item) if item.sell_in < 5
+  end
+
+  def increase_quality(item)
+    item.quality += 1 if item.quality < MAX_QUALITY
+  end
+
+  def decrease_quality(item)
+    item.quality -= 1 if item.quality > MIN_QUALITY
   end
 end
