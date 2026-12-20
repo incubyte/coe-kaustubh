@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require_relative 'item'
-require_relative 'updater_factory'
+require_relative "item"
+require_relative "updater_factory"
 
 # Tell, Don't Ask: GildedRose no longer inspects each item and decides what to do.
 # It tells the right updater object to update itself.
