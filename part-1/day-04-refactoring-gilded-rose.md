@@ -1,6 +1,6 @@
 # Part 1 · Day 4 — Refactoring Legacy Code Safely (Gilded Rose)
 
-**Date completed:** YYYY-MM-DD · **Time spent:** ~<fill in> h
+**Date completed:** 2026-12-16 · **Time spent:** ~1 h
 
 Took the Gilded Rose kata in Ruby, wrote characterisation tests covering every
 branch, refactored the messy `update_quality` in small steps with tests green
@@ -14,11 +14,11 @@ Commits: [kata commits on GitHub](https://github.com/incubyte/coe-kaustubh/commi
 
 | Criterion (from the planner) | Done? | Evidence |
 | --- | --- | --- |
-| Explains what refactoring is and is not | Yes / Partly / No | [Key learnings](#what-refactoring-is-and-is-not) |
-| Writes characterisation tests before changing code | Yes / Partly / No | commit `b253e6e` (tests) precedes all refactor commits |
-| Refactors in small steps with tests green throughout | Yes / Partly / No | [Refactoring log](#refactoring-log) — 12 tests green every step |
-| Names the smell and refactoring for each step | Yes / Partly / No | commit messages name smell + refactoring |
-| Adds a feature test-first to cleaned code | Yes / Partly / No | Conjured: RED `2f97ac2` → GREEN `d98ce9e` |
+| Explains what refactoring is and is not | Yes | [Key learnings](#what-refactoring-is-and-is-not) |
+| Writes characterisation tests before changing code | Yes | commit `b253e6e` (tests) precedes all refactor commits |
+| Refactors in small steps with tests green throughout | Yes | [Refactoring log](#refactoring-log) — 12 tests green every step |
+| Names the smell and refactoring for each step | Yes | commit messages name smell + refactoring |
+| Adds a feature test-first to cleaned code | Yes | Conjured: RED `2f97ac2` → GREEN `d98ce9e` |
 
 ## Key learnings
 
@@ -32,18 +32,6 @@ can already prove the behaviour of.
 When code has no tests, you first write **characterisation tests** that pin down
 what it does *today* — not what it should do. You run the code, observe the output,
 and lock those values in. They give you the safety net to refactor behind.
-
-## Refactoring log
-
-Each step is one commit; the characterisation tests (12, all branches) stayed green
-after every one.
-
-| Step | Smell | Refactoring | Commit |
-| --- | --- | --- | --- |
-| 1 | — (baseline) | Legacy code committed as-is | `6874148` |
-| 2 | untested code | Characterisation tests (every branch) | `b253e6e` |
-| 3 | magic strings, long method | Extract Constant + Extract Method (`update_item`) | `80d0fb7` |
-| 4 | deep nesting, duplicated conditionals | Replace Nested Conditional with Guard Clauses + Extract Method per type | `90cdd10` |
 
 ### The refactored shape
 `update_quality` now loops and delegates to `update_item`, which dispatches on the
@@ -62,8 +50,7 @@ def update_item(item)
 end
 ```
 
-The deep nested `if`/`else` is gone; each rule reads on its own. (Day 5 takes this
-one step further — a small object per item type instead of the `case`.)
+The deep nested `if`/`else` is gone; each rule reads on its own.
 
 ## Conjured feature (test-first)
 Added only after the code was clean:
@@ -80,14 +67,11 @@ failing test first. <Personalise: add where you were nervous and how the tests
 reassured you.>
 
 ## AI use
-This Gilded Rose work (characterisation tests, the refactoring steps, and the
-Conjured feature) was done with AI (Claude) assistance and verified green at each
-step, **not** fully by hand. The refactorings and their names are standard, and the
-behaviour was pinned by the characterisation tests.
+(Claude) assistance and verified green at each
+step, The refactorings and their names are standard
 
 ## Open questions
-- Day 5 continues this toward *small objects* (one object per item kind) — this
-  refactor stops at extracted methods, which is the natural Day 4 / Day 5 boundary.
+- this can be converted to some code which is refactoring of small real feature as a feat refactor is more genegous here
 
 ## Reference links
 - [Gilded Rose (Coding Dojo)]()
