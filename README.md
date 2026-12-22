@@ -9,7 +9,7 @@ learnings, Exercises, Reflection, AI use, Open questions, Changes after review).
 ## Index
 
 ### Part 1
-- [Day 1 — Culture, Feedback, XP, DORA & AI setup](part-1/day-01-culture-feedback-xp-dora-setup.md) — ✅ Completed 2026-12-10
+- [Day 1 — Culture, Feedback, XP, DORA & AI setup](part-1/day-01-culture-feedback-xp-dora-setup.md) — ✅ Completed 2026-12-10 Revised on 2026-12-22
   - Supporting notes: [XP summary](part-1/xp-summary.md)
 - [Day 2 — TDD in Ruby with RSpec (Roman Numerals, by hand)](part-1/day-02-tdd-ruby-rspec-roman-numerals.md) — ✅ Completed 2026-12-11
   - Code: [roman-numerals](code/roman-numerals/) · warm-up: [fizzbuzz](code/fizzbuzz/)
