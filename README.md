@@ -9,7 +9,7 @@ learnings, Exercises, Reflection, AI use, Open questions, Changes after review).
 ## Index
 
 ### Part 1
-- [Day 1 — Culture, Feedback, XP, DORA & AI setup](part-1/day-01-culture-feedback-xp-dora-setup.md) — ✅ Completed 2026-12-10
+- [Day 1 — Culture, Feedback, XP, DORA & AI setup](part-1/day-01-culture-feedback-xp-dora-setup.md) — ✅ Completed 2026-12-10 Revised on 2026-12-22
   - Supporting notes: [XP summary](part-1/xp-summary.md)
 
 _Later days are added here as they are completed._
