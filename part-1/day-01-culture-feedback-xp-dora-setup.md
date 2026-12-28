@@ -1,6 +1,6 @@
 # Part 1 · Day 1 — Incubyte Culture, Feedback, XP & DORA + AI Setup
 
-**Date completed:** 2026-12-10 · **Time spent:** ~<fill in> h
+**Date completed:** 2026-12-10 **Revised completion date:** 2026-12-22 · **Time spent:** ~2 h
 
 Setup the initial workflow: COE repo, Incubyte essential plugins (BEE + Learn), and
 git essentials, alongside reading the culture/feedback material and studying XP and
@@ -67,12 +67,12 @@ Fowler's bliki entry.
 
 ## Reflection
 
-> _3–6 sentences in your own words — personalise before final submission._
 Day 1 tied the culture reading to the practices: pods owning delivery only works if
-feedback flows well and internal quality stays high. The XP reading made the DORA
+feedback flows well and internal quality stays high.
+The XP reading made the DORA
 metrics click — the metrics are just how you measure whether small steps and fast
-feedback are actually paying off. <Add: what was new to you, what you'd do
-differently, how it connects to your past work.>
+feedback are actually paying off.
+The core idea is to build software so that other on the team can learn from it.
 
 ## AI use
 
