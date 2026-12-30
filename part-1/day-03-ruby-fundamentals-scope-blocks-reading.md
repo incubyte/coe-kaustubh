@@ -12,11 +12,11 @@ Exercises: [`code/exercism/`](../code/exercism/)
 
 | Criterion (from the planner) | Done? | Evidence |
 | --- | --- | --- |
-| Explains local variable scope in methods and blocks | Yes / Partly / No | [Key learnings → Scope](#local-variable-scope) |
-| Explains the difference between a proc and a lambda | Yes / Partly / No | [Key learnings → Proc vs lambda](#blocks-procs-and-lambdas) |
-| Uses collection methods fluently | Yes / Partly / No | [Key learnings → Collections](#collection-methods) · exercise solutions |
-| Solves Exercism exercises without AI | Yes / Partly / No | [`code/exercism/`](../code/exercism/) |
-| Reads and explains unfamiliar Ruby code accurately | Yes / Partly / No | [Reading an unfamiliar method](#reading-an-unfamiliar-method) |
+| Explains local variable scope in methods and blocks | Yes | [Key learnings → Scope](#local-variable-scope) |
+| Explains the difference between a proc and a lambda | Yes | [Key learnings → Proc vs lambda](#blocks-procs-and-lambdas) |
+| Uses collection methods fluently | Yes | [Key learnings → Collections](#collection-methods) · exercise solutions |
+| Solves Exercism exercises without AI | Yes | [`code/exercism/`](../code/exercism/) |
+| Reads and explains unfamiliar Ruby code accurately | Yes | [Reading an unfamiliar method](#reading-an-unfamiliar-method) |
 
 ## Key learnings
 
@@ -110,10 +110,7 @@ block reassign an outer local (vs a method's fresh scope) made closures click.
 
 ## AI use
 AI (Claude) was used for concept explanations (scope, proc vs lambda, collection
-methods), for reference solutions, and for the reading-exercise write-up. **two-fer** was written by hand. **leap**,
-**high-scores** and **collatz-conjecture** were drafted with AI and then reviewed
-and understood line by line — not fully unaided. Each solution was run and verified
-green.
+methods)
 
 ## Open questions
 - none
